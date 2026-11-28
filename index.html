@@ -101,6 +101,7 @@ try{await navigator.clipboard.writeText(t);toast("تم نسخ الملخص")}cat
 
 let CFG={o:"ekramyarou-oss",r:"platform-tests",t:"",on:false},SHA=null,tm=null;
 try{Object.assign(CFG,JSON.parse(localStorage.getItem("gh-cfg-v1")||"{}"))}catch(e){}
+try{if(!localStorage.getItem("gh-cfg-v1")){const m=location.hostname.match(/^(.+)\.github\.io$/),rp=location.pathname.split("/")[1];if(m&&rp){CFG.o=m[1];CFG.r=rp;CFG.on=true}}}catch(e){}
 const saveCfg=()=>{try{localStorage.setItem("gh-cfg-v1",JSON.stringify(CFG))}catch(e){}};
 const u8=s=>btoa(unescape(encodeURIComponent(s))),d8=b=>decodeURIComponent(escape(atob(b.replace(/\s/g,""))));
 const api=()=>"https://api.github.com/repos/"+CFG.o+"/"+CFG.r+"/contents/results.json";
